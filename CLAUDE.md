@@ -63,16 +63,22 @@ npm run dev
 
 `SEED_PRODUCTOS=1` carga los 16 productos iniciales **sin precio**; el upsert no pisa lo editado.
 
-## Publicación (pendiente: el sitio en producción todavía es el Astro de `master`)
+## Publicación
 
-1. Vercel → proyecto `landing-jntuned-cl` → **Framework Preset: Next.js** (hoy está en Astro).
-2. Neon desde Marketplace + Blob **público**; `AUTH_SECRET`, `AUTH_TRUST_HOST=true`.
-   No poner `NEXT_PUBLIC_SITE_URL` (el fallback ya es `https://jntuned.cl`).
-3. Primer deploy con `SEED_EN_BUILD=1`, `SEED_PRODUCTOS=1`, `SEED_ADMIN_EMAIL`,
-   `SEED_ADMIN_PASSWORD`; después borrar las `SEED_*` y redesplegar.
-4. Search Console: reenviar el sitemap como `sitemap.xml` (`/sitemap-index.xml` redirige).
+**Publicado en Vercel desde `master`** (Next.js, región `gru1`) desde el 17-11-2026: el Astro
+anterior quedó atrás. Cada push a `master` despliega a producción.
+
+- Neon (Marketplace) + Blob **público**; `AUTH_SECRET`, `AUTH_TRUST_HOST=true`. No poner
+  `NEXT_PUBLIC_SITE_URL` (el fallback ya es `https://jntuned.cl`).
+- Si se vuelve a sembrar en Vercel: `SEED_EN_BUILD=1` + `SEED_*` en un deploy y después borrar
+  las `SEED_*` y redesplegar.
+- Fotos nuevas del cliente: el material crudo va en `NUEVOS AUTOS/` (ignorado por git), se
+  convierte a WebP con sharp en `public/img/trabajos/` y se suma en `lib/contenido.ts`
+  (`encuadre` sirve para fotos verticales).
 
 ## Pendiente del cliente
 
 - Precios de los productos (desde el panel).
 - Fotos de los builds sin foto (Legacy GT, Evo, Legacy BP5, Swift).
+- Revisar el producto con precio $999.999 (parece de prueba).
+- Confirmar que se borraron las `SEED_*` en Vercel y que el sitemap se reenvió en Search Console.

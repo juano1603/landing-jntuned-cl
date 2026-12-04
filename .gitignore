@@ -50,5 +50,6 @@ next-env.d.ts
 
 # Material crudo del cliente (fotos/video originales, pesados)
 /IMAGENES/
+/NUEVOS AUTOS/
 *.MOV
 *.HEIC

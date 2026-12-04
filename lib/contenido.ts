@@ -12,6 +12,8 @@ export type Build = {
   foto?: string;
   /** `true` dice "Nuevo"; un texto reemplaza la etiqueta. */
   nuevo?: boolean | string;
+  /** CSS object-position, ej. "center 70%". */
+  encuadre?: string;
 };
 
 export const BUILDS: Build[] = [
@@ -24,11 +26,12 @@ export const BUILDS: Build[] = [
     nuevo: "Nuevo servicio",
   },
   {
-    auto: "Nissan Primera P11",
-    motor: "SR20DE · Apex'i SAFC",
-    tag: "Drag Race",
-    resultado: "10.13 s en 1/8 de milla",
-    foto: "nissan-primera-p11-drag.webp",
+    auto: "Honda Civic",
+    motor: "Ostrich · Honda Tuning Suite",
+    tag: "Dyno Tune",
+    resultado: "129,6 HP · 148,4 Nm en dyno",
+    foto: "honda-civic-dyno.webp",
+    encuadre: "center 60%",
   },
   {
     auto: "Subaru Legacy H6",
@@ -38,11 +41,12 @@ export const BUILDS: Build[] = [
     foto: "subaru-legacy-h6-motor.webp",
   },
   {
-    auto: "Subaru Impreza WRX",
-    motor: "EJ20T · Tactrix + ECUFlash",
+    auto: "Subaru Impreza WRX STI",
+    motor: "Original japonés · Tactrix",
     tag: "ECU Flash",
-    resultado: "Stage 1",
-    foto: "subaru-wrx-azul-trasera.webp",
+    resultado: "Wastegate externa",
+    foto: "subaru-impreza-wrx-sti-jdm.webp",
+    encuadre: "center 75%",
   },
   { auto: "Subaru Legacy GT", motor: "EJ20 · FuelTech FT450", tag: "Tune & Datalog", resultado: "Calibración completa" },
   {
@@ -71,6 +75,10 @@ export type Trabajo = {
 
 export const TRABAJOS: Trabajo[] = [
   { foto: "subaru-forester-xt-turbo.webp", titulo: "Subaru Forester XT Turbo", grande: true },
+  { foto: "honda-civic-dyno.webp", titulo: "Honda Civic", detalle: "Dyno · Ostrich + Honda Tuning Suite", encuadre: "center 60%" },
+  { foto: "honda-civic-dyno-grafico.webp", titulo: "Honda Civic", detalle: "129,6 HP · 148,4 Nm" },
+  { foto: "subaru-impreza-wrx-sti-jdm.webp", titulo: "Subaru Impreza WRX STI", detalle: "JDM · Tactrix", encuadre: "center 72%" },
+  { foto: "subaru-impreza-wrx-sti-datalog.webp", titulo: "Subaru Impreza WRX STI", detalle: "Wastegate externa · datalog", encuadre: "center 65%" },
   { video: "mazda-mx5-turbo-dyno", titulo: "Mazda MX-5 Turbo", detalle: "Dyno · Tactrix" },
   { foto: "mazda-mx5-turbo-dyno.webp", titulo: "Mazda MX-5 Turbo", detalle: "246 HP · 274 Nm" },
   { foto: "mazda-mx5-turbo-trailer.webp", titulo: "Mazda MX-5 Turbo", detalle: "Tactrix" },
